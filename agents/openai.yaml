@@ -1,0 +1,4 @@
+interface:
+  display_name: "知识星球小刊"
+  short_description: "策划、生成并验证保留原帖全文的知识星球 HTML 小刊"
+  default_prompt: "Use $zsxq-magazine to propose 3 concise 小刊 topics for this Knowledge Planet, recommend one, and generate the selected validated HTML 小刊."

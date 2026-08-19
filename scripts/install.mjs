@@ -11,7 +11,7 @@ const value = (name) => {
   const index = args.indexOf(name);
   return index >= 0 ? args[index + 1] : "";
 };
-const target = value("--target") || "codex";
+const target = value("--target") || "both";
 const customPath = value("--path");
 const force = args.includes("--force");
 const destinations = target === "both"

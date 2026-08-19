@@ -7,9 +7,13 @@
 分享时只需提供完整的 `zsxq-magazine` 文件夹或压缩包，不要包含真实 `source.json`、输出 HTML、带签名图片 URL、Cookie 或 Token。解压后可用跨平台 Node 安装器：
 
 ```bash
+# 不确定使用哪种工具：同时安装到 Codex 和 Claude Code
+curl -fsSL https://raw.githubusercontent.com/AaronNick/zsxq-magazine/main/install.sh | bash
+
+# 指定安装目标
 node zsxq-magazine/scripts/install.mjs --target codex
 node zsxq-magazine/scripts/install.mjs --target claude
-# 两边都安装
+# 两边都安装（省略 --target 也会默认安装两边）
 node zsxq-magazine/scripts/install.mjs --target both
 ```
 
@@ -39,7 +43,7 @@ ImageMagick 只用于图片压缩，不是阻断依赖；缺失时渲染器会�
 
 给朋友或其他 AI 的最短安装说明：
 
-> 安装这个 `zsxq-magazine` Skill：运行 `node zsxq-magazine/scripts/install.mjs --target codex`（Claude Code 把 `codex` 改为 `claude`），读取安装后的 `SKILL.md`，再按 doctor 提示补依赖。需要在线读取知识星球时安装并登录 `zsxq-cli`；已有 `source.json` 时可直接离线生成。
+> 安装这个 `zsxq-magazine` Skill：不知道使用哪种工具时，直接运行 `curl -fsSL https://raw.githubusercontent.com/AaronNick/zsxq-magazine/main/install.sh | bash`，它会同时安装到 Codex 和 Claude Code。其他支持自定义 Skill 目录的工具，可克隆仓库后运行 `node scripts/install.mjs --target path --path <你的 Skill 目录>`。安装后读取 `SKILL.md`，再按 doctor 提示补依赖。需要在线读取知识星球时安装并登录 `zsxq-cli`；已有 `source.json` 时可直接离线生成。
 
 ## 与 `zsxq-cli` 配合
 

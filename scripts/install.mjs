@@ -11,17 +11,23 @@ const value = (name) => {
   const index = args.indexOf(name);
   return index >= 0 ? args[index + 1] : "";
 };
-const target = value("--target") || "both";
+const target = value("--target") || "universal";
 const customPath = value("--path");
 const force = args.includes("--force");
-const destinations = target === "both"
+const destinations = target === "universal"
+  ? [
+      resolve(homedir(), ".agents/skills/zsxq-magazine"),
+      resolve(homedir(), ".codex/skills/zsxq-magazine"),
+      resolve(homedir(), ".claude/skills/zsxq-magazine")
+    ]
+  : target === "both"
   ? [resolve(homedir(), ".codex/skills/zsxq-magazine"), resolve(homedir(), ".claude/skills/zsxq-magazine")]
   : target === "codex" ? [resolve(homedir(), ".codex/skills/zsxq-magazine")]
     : target === "claude" ? [resolve(homedir(), ".claude/skills/zsxq-magazine")]
       : target === "path" && customPath ? [resolve(customPath)] : [];
 
 if (!destinations.length) {
-  console.error("Usage: node scripts/install.mjs --target codex|claude|both|path [--path DIR] [--force]");
+  console.error("Usage: node scripts/install.mjs --target universal|codex|claude|both|path [--path DIR] [--force]");
   process.exit(2);
 }
 

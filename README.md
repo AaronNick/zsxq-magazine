@@ -4,7 +4,7 @@
 
 ## 一键安装
 
-不知道朋友使用 Codex 还是 Claude Code 时，直接运行下面这条通用命令。它会同时安装到两个工具的标准 Skill 目录；未使用的目录不会影响另一个工具。
+不知道朋友使用哪种 AI 编程工具时，直接运行下面这条通用命令。它会安装到开放 Agent Skills 标准目录，以及 Codex、Claude Code 的标准目录；未使用的目录不会影响其他工具。
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/AaronNick/zsxq-magazine/main/install.sh | bash
@@ -22,7 +22,7 @@ curl -fsSL https://raw.githubusercontent.com/AaronNick/zsxq-magazine/main/instal
 curl -fsSL https://raw.githubusercontent.com/AaronNick/zsxq-magazine/main/install.sh | bash -s -- --target claude
 ```
 
-同时安装到 Codex 和 Claude Code（上面的通用命令等价于此命令）：
+同时安装到 Codex 和 Claude Code：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/AaronNick/zsxq-magazine/main/install.sh | bash -s -- --target both
@@ -36,6 +36,8 @@ curl -fsSL https://raw.githubusercontent.com/AaronNick/zsxq-magazine/main/instal
 git clone https://github.com/AaronNick/zsxq-magazine.git
 node zsxq-magazine/scripts/install.mjs --target path --path /path/to/your/skills/zsxq-magazine
 ```
+
+网页聊天工具或不支持本地 Agent Skills 的 AI 无法通过命令安装；可把 GitHub 仓库地址交给该工具，并询问其扩展或系统提示导入方式。
 
 ## 依赖
 

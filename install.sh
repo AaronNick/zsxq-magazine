@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-TARGET="both"
+TARGET="universal"
 FORCE=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --target) TARGET="${2:?missing target}"; shift 2 ;;
     --force) FORCE="--force"; shift ;;
-    *) echo "Usage: curl -fsSL https://raw.githubusercontent.com/AaronNick/zsxq-magazine/main/install.sh | bash -s -- [--target codex|claude|both] [--force]" >&2; exit 2 ;;
+    *) echo "Usage: curl -fsSL https://raw.githubusercontent.com/AaronNick/zsxq-magazine/main/install.sh | bash -s -- [--target universal|codex|claude|both] [--force]" >&2; exit 2 ;;
   esac
 done
 
